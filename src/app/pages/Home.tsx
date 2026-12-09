@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { Leaf, HandHeart, Tractor, MessageCircle, Search, Truck, ArrowRight } from 'lucide-react';
+import { Leaf, HandHeart, Tractor, MessageCircle, Search, Truck, ArrowRight, ShoppingBasket } from 'lucide-react';
+import { useCart } from '../cart/CartContext';
 import { ProductCard } from '../components/ProductCard';
 import { SEO } from '../components/SEO';
 import { getFeaturedProducts, getProductById, products } from '../data/products';
@@ -27,7 +28,8 @@ const categories = [
 
 const steps = [
   { icon: Search, title: 'Escolha', text: 'Navegue pelo catálogo e escolha seus queijos e doces favoritos.' },
-  { icon: MessageCircle, title: 'Chame no WhatsApp', text: 'Envie sua encomenda e consulte valores e disponibilidade.' },
+  { icon: ShoppingBasket, title: 'Monte seu pedido', text: 'Adicione os produtos, ajuste as quantidades e deixe observações.' },
+  { icon: MessageCircle, title: 'Envie pelo WhatsApp', text: 'Seu pedido chega pronto na conversa. Combinamos valores e disponibilidade.' },
   { icon: Truck, title: 'Receba', text: 'Combinamos a retirada ou entrega direto do campo para sua casa.' },
 ];
 
@@ -37,6 +39,7 @@ const serif = { fontFamily: "'Playfair Display', serif", color: '#4A2E1F' };
 
 export function Home() {
   const featuredProducts = getFeaturedProducts();
+  const { count: cartCount, open: openCart } = useCart();
   const countByCategory = (c: string) => products.filter((p) => p.category === c).length;
   const coverByCategory = (c: string) => products.find((p) => p.category === c)?.image;
 
@@ -314,33 +317,77 @@ export function Home() {
       </section>
 
       {/* Como encomendar */}
-      <section className="py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <p className={eyebrow} style={{ color: '#2F6F4F' }}>Simples assim</p>
-            <h2 className={sectionTitle} style={serif}>Como encomendar</h2>
+      <section className="pt-20 pb-0 px-4 sm:px-6 lg:px-8">
+        <div
+          className="relative max-w-6xl mx-auto rounded-[2rem] overflow-hidden px-6 py-14 md:px-14 md:py-16 text-white"
+          style={{ backgroundColor: '#2F6F4F', boxShadow: '0 24px 60px rgba(47,111,79,0.25)' }}
+        >
+          <Leaf
+            size={260}
+            className="absolute -top-16 -left-16 rotate-[-25deg] pointer-events-none"
+            style={{ color: 'rgba(255,255,255,0.05)' }}
+            aria-hidden="true"
+          />
+          <Leaf
+            size={200}
+            className="absolute -bottom-16 -right-10 rotate-[140deg] pointer-events-none"
+            style={{ color: 'rgba(255,255,255,0.05)' }}
+            aria-hidden="true"
+          />
+
+          <div className="relative text-center mb-12">
+            <p className={eyebrow} style={{ color: '#8FD6A6' }}>Simples assim</p>
+            <h2 className="text-3xl md:text-5xl mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+              Como encomendar
+            </h2>
+            <p className="max-w-xl mx-auto text-base" style={{ color: 'rgba(255,255,255,0.8)' }}>
+              Monte seu pedido no site e envie tudo de uma vez pelo WhatsApp.
+            </p>
           </div>
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {steps.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="bg-white rounded-2xl p-7 text-center" style={{ boxShadow: '0 4px 16px rgba(74,46,31,0.07)' }}>
-                <span className="inline-flex w-14 h-14 rounded-full items-center justify-center mb-4" style={{ backgroundColor: 'rgba(199,106,58,0.12)' }}>
-                  <Icon size={24} style={{ color: '#C76A3A' }} />
-                </span>
-                <h3 className="text-xl mb-2" style={serif}>{title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#7a5c48' }}>{text}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="text-center mt-10">
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white px-8 py-4 rounded-[30px] font-semibold transition-colors shadow-lg"
+
+          <div className="relative">
+            {/* Linha que liga os passos (desktop) */}
+            <div
+              className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] border-t-2 border-dashed"
+              style={{ borderColor: 'rgba(255,255,255,0.25)' }}
+              aria-hidden="true"
+            />
+            <ul className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+              {steps.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="text-center px-2">
+                  <span
+                    className="relative inline-flex w-16 h-16 rounded-full items-center justify-center mb-5 shadow-lg"
+                    style={{ backgroundColor: '#F7F3E9', boxShadow: '0 0 0 8px #2F6F4F, 0 10px 25px rgba(0,0,0,0.2)' }}
+                  >
+                    <Icon size={26} style={{ color: '#C76A3A' }} />
+                  </span>
+                  <h3 className="text-xl mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>{title}</h3>
+                  <p className="text-sm leading-relaxed max-w-[16rem] mx-auto" style={{ color: 'rgba(255,255,255,0.78)' }}>
+                    {text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative mt-12 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              to="/produtos"
+              className="group inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F7F3E9] px-8 py-4 rounded-[30px] font-semibold transition-colors shadow-lg"
+              style={{ color: '#2F6F4F' }}
             >
-              <MessageCircle size={20} />
-              Encomendar pelo WhatsApp
-            </a>
+              Começar meu pedido
+              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+            {cartCount > 0 && (
+              <button
+                onClick={openCart}
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/50 text-white px-8 py-4 rounded-[30px] font-semibold transition-colors"
+              >
+                <ShoppingBasket size={18} />
+                Ver meu pedido ({cartCount})
+              </button>
+            )}
           </div>
         </div>
       </section>
