@@ -12,15 +12,31 @@ function WhatsAppIcon({ size = 28 }: { size?: number }) {
 
 export function WhatsAppFloat() {
   const [showTop, setShowTop] = useState(false);
+  const [atBottom, setAtBottom] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600);
+    const onScroll = () => {
+      setShowTop(window.scrollY > 600);
+      // Perto do fim da página o rodapé já tem o botão do WhatsApp: esconde os flutuantes
+      const distanceToBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      setAtBottom(distanceToBottom < 140);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-3">
+    <div
+      className={`fixed bottom-5 right-5 z-50 flex flex-col items-center gap-3 transition-all duration-300 ${
+        atBottom ? 'opacity-0 translate-y-4 pointer-events-none' : 'opacity-100 translate-y-0'
+      }`}
+      aria-hidden={atBottom || undefined}
+    >
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         className={`bg-white text-[#4A2E1F] p-3 rounded-full shadow-lg transition-all duration-300 hover:bg-[#F7F3E9] ${

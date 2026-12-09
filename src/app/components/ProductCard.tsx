@@ -54,14 +54,14 @@ export function ProductCard({ product, showCategory = true }: ProductCardProps) 
         <div className="mt-auto flex gap-2">
           <Link
             to={href}
-            className="flex-1 block bg-[#2F6F4F] hover:bg-[#245a3f] text-white text-center text-xs sm:text-sm px-3 py-2.5 rounded-[30px] transition-colors font-medium"
+            className="flex-1 min-w-0 block bg-[#2F6F4F] hover:bg-[#245a3f] text-white text-center text-xs sm:text-sm px-2 sm:px-3 py-2.5 whitespace-nowrap rounded-[30px] transition-colors font-medium"
             aria-label={`Ver detalhes de ${product.name}`}
           >
             Ver Detalhes
           </Link>
           <button
             onClick={() => addToCart(product)}
-            className="flex-shrink-0 w-10 sm:w-11 rounded-full flex items-center justify-center transition-colors border-[1.5px] border-[#2F6F4F] text-[#2F6F4F] hover:bg-[#2F6F4F] hover:text-white"
+            className="flex-shrink-0 w-9 sm:w-11 rounded-full flex items-center justify-center transition-colors border-[1.5px] border-[#2F6F4F] text-[#2F6F4F] hover:bg-[#2F6F4F] hover:text-white"
             aria-label={`Adicionar ${product.name} ao pedido`}
             title="Adicionar ao pedido"
           >

@@ -64,7 +64,7 @@ export function Footer() {
       </svg>
 
       <div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-28 md:pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1.2fr] gap-10 lg:gap-12">
             {/* Marca */}
             <div>
