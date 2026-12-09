@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Leaf, HandHeart, Tractor, MessageCircle, Search, Truck, ArrowRight, ShoppingBasket } from 'lucide-react';
+import { Leaf, MessageCircle, Search, Truck, ArrowRight, ShoppingBasket } from 'lucide-react';
 import { useCart } from '../cart/CartContext';
 import { ProductCard } from '../components/ProductCard';
 import { SEO } from '../components/SEO';
@@ -13,12 +13,6 @@ const aboutImage = new URL('../../imagens/FamiliaFazenda.jpg', import.meta.url).
 const heroShowcase = ['3', '5', '26']
   .map((id) => getProductById(id))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
-
-const highlights = [
-  { icon: Tractor, title: 'Da nossa fazenda', text: 'Leite e frutas da própria Fazenda Ouro Verde.' },
-  { icon: Leaf, title: 'Sem agrotóxicos', text: 'Ingredientes naturais, colhidos com cuidado.' },
-  { icon: HandHeart, title: 'Feito à mão', text: 'Receitas de família, preparadas em pequenos lotes.' },
-];
 
 const categories = [
   { value: 'queijos', label: 'Queijos', text: 'Frescos, curados, temperados e recheados' },
@@ -169,30 +163,16 @@ export function Home() {
           )}
         </div>
 
-      </section>
-
-      {/* Diferenciais */}
-      <section className="relative z-10 -mt-12 px-4">
+        {/* Transição suave para o fundo creme */}
         <div
-          className="max-w-5xl mx-auto bg-white rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x"
-          style={{ boxShadow: '0 10px 30px rgba(74,46,31,0.12)', borderColor: '#efe7d8' }}
-        >
-          {highlights.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex items-start gap-4 p-6" style={{ borderColor: '#efe7d8' }}>
-              <span className="flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(47,111,79,0.1)' }}>
-                <Icon size={22} style={{ color: '#2F6F4F' }} />
-              </span>
-              <div>
-                <h2 className="text-base font-semibold mb-1" style={serif}>{title}</h2>
-                <p className="text-sm leading-relaxed" style={{ color: '#7a5c48' }}>{text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+          className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
+          style={{ background: 'linear-gradient(180deg, rgba(247,243,233,0) 0%, rgba(247,243,233,0.55) 55%, #F7F3E9 100%)' }}
+          aria-hidden="true"
+        />
       </section>
 
       {/* Categorias */}
-      <section className="pt-20 pb-4">
+      <section className="pt-10 pb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <p className={eyebrow} style={{ color: '#2F6F4F' }}>Explore</p>
