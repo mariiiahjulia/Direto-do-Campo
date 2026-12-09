@@ -7,7 +7,7 @@ import { getFeaturedProducts, getProductById, products } from '../data/products'
 import { whatsappLink } from '../config';
 
 const heroImage = new URL('../../imagens/Banner3.jpg', import.meta.url).href;
-const aboutImage = new URL('../../imagens/NeiaFoto.jpg', import.meta.url).href;
+const aboutImage = new URL('../../imagens/FamiliaFazenda.jpg', import.meta.url).href;
 
 // Fotos que flutuam na capa (desktop)
 const heroShowcase = ['3', '5', '26']
@@ -51,7 +51,7 @@ export function Home() {
       />
 
       {/* Hero */}
-      <section className="relative lg:min-h-[92vh] flex items-center overflow-hidden text-white pt-28 lg:pt-20 pb-24">
+      <section className="relative lg:min-h-[92vh] flex items-center overflow-hidden text-white pt-40 lg:pt-20 pb-24">
         {/* Foto da fazenda com zoom lento */}
         <div
           className="absolute inset-0 animate-ken-burns"
@@ -274,14 +274,14 @@ export function Home() {
             />
             <img
               src={aboutImage}
-              alt="Claudineia, fundadora da Direto do Campo"
+              alt="Claudineia Elias e família na Fazenda Ouro Verde"
               loading="lazy"
-              className="relative w-full aspect-[4/5] object-cover rounded-3xl shadow-2xl"
+              className="relative w-full aspect-square object-cover rounded-3xl shadow-2xl"
             />
             <div
               className="absolute -bottom-6 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 bg-white rounded-2xl px-5 py-3 shadow-xl whitespace-nowrap"
             >
-              <p className="text-lg leading-tight" style={serif}>Claudineia Elias</p>
+              <p className="text-lg leading-tight" style={serif}>Claudineia Elias e família</p>
               <p className="text-xs" style={{ color: '#8a6a55' }}>Fundadora · Fazenda Ouro Verde</p>
             </div>
           </div>
