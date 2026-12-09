@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: './',
+  // Caminho absoluto: com './' os arquivos quebravam ao recarregar rotas como /produto/3
+  base: '/',
   build: {
     outDir: 'dist'
   }
