@@ -45,7 +45,7 @@ export function Home() {
       />
 
       {/* Hero */}
-      <section className="relative lg:min-h-[92vh] flex items-center overflow-hidden text-white pt-40 lg:pt-20 pb-24">
+      <section className="relative lg:min-h-[92vh] flex items-center overflow-hidden text-white pt-40 lg:pt-20 pb-28 lg:pb-24">
         {/* Foto da fazenda com zoom lento */}
         <div
           className="absolute inset-0 animate-ken-burns"
@@ -165,8 +165,8 @@ export function Home() {
 
         {/* Transição suave para o fundo creme */}
         <div
-          className="absolute inset-x-0 bottom-0 h-40 pointer-events-none"
-          style={{ background: 'linear-gradient(180deg, rgba(247,243,233,0) 0%, rgba(247,243,233,0.55) 55%, #F7F3E9 100%)' }}
+          className="absolute inset-x-0 bottom-0 h-20 lg:h-40 pointer-events-none"
+          style={{ background: 'linear-gradient(180deg, rgba(247,243,233,0) 0%, rgba(247,243,233,0.35) 40%, rgba(247,243,233,0.8) 75%, #F7F3E9 100%)' }}
           aria-hidden="true"
         />
       </section>
