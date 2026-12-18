@@ -73,7 +73,7 @@ export function About() {
             />
             <img
               src={founderImage}
-              alt="Claudineia, fundadora da Direto do Campo"
+              alt="Claudineia Elias, da Direto do Campo"
               className="relative w-full aspect-[4/5] object-cover rounded-2xl shadow-xl"
             />
           </div>

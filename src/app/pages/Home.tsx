@@ -262,7 +262,7 @@ export function Home() {
               className="absolute -bottom-6 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 bg-white rounded-2xl px-5 py-3 shadow-xl whitespace-nowrap"
             >
               <p className="text-lg leading-tight" style={serif}>Claudineia Elias e família</p>
-              <p className="text-xs" style={{ color: '#8a6a55' }}>Fundadora · Fazenda Ouro Verde</p>
+              <p className="text-xs" style={{ color: '#8a6a55' }}>Direto do Campo</p>
             </div>
           </div>
 
